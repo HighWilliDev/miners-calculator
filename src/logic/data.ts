@@ -28,6 +28,8 @@ export interface Ore {
   oreResist: number; oreInstab: number; rockResist: number; rockInstab: number; rockEstimated: boolean
   price: number | null; recipes: number | null; signature: number | null; signatureNote: string | null
   cluster: string | null; locations: Location[]; unitPrice: boolean
+  /** Больше камней в скоплении не бывает (cryon.rocks, 5.0); меньше — бывает. */
+  maxRocks: number
 }
 export interface Laser {
   id: string; name: string; size: number; maker: string; minPower: number; maxPower: number; slots: number

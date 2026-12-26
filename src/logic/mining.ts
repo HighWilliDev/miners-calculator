@@ -266,7 +266,14 @@ export function matchSignature(value: number, maxCount = 20): SigMatch[] {
   if (value <= 0) return []
   const tol = Math.max(10, value * 0.0025)
   const out: SigMatch[] = []
-  for (const [base, ores] of signatureBases()) for (let n = 1; n <= maxCount; n++) if (Math.abs(value - base * n) <= tol) out.push({ names: ores.map(o => o.name), base, count: n, ores })
+  // руда — только если столько камней в её скоплении бывает: 9510 — не Quantainium ×3
+  for (const [base, ores] of signatureBases()) {
+    const top = Math.max(...ores.map(o => o.maxRocks))
+    for (let n = 1; n <= top; n++) if (Math.abs(value - base * n) <= tol) {
+      const ok = ores.filter(o => o.maxRocks >= n)
+      out.push({ names: ok.map(o => o.name), base, count: n, ores: ok })
+    }
+  }
   for (const [name, base] of Catalog.otherSignatures) for (let n = 1; n <= maxCount; n++) if (Math.abs(value - base * n) <= tol) out.push({ names: [name], base, count: n, ores: [] })
   return out.sort((a, b) => a.count - b.count)
 }

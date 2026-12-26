@@ -6,8 +6,11 @@ import { rarityColor } from './components'
  * ширина столбцов — по содержимому, поэтому разряды не обрезаются при любом размере шрифта.
  * byOreColumns = true (портрет): руды — столбцы, 1–10 камней — строки.
  */
-export function SigTable({ ores, byOreColumns, counts = 10 }: { ores: Ore[]; byOreColumns: boolean; counts?: number }) {
+export function SigTable({ ores, byOreColumns, maxCounts = 10 }: { ores: Ore[]; byOreColumns: boolean; maxCounts?: number }) {
   if (!ores.length) return null
+  // столбцов не больше, чем бывает камней: только Quantainium — только 1× и 2×
+  const counts = Math.min(maxCounts, Math.max(...ores.map(o => o.maxRocks)))
+  const cell = (o: Ore, n: number) => (n <= o.maxRocks ? o.signature! * n : '')
   const ns = Array.from({ length: counts }, (_, i) => i + 1)
   const name = (o: Ore) => <span style={{ color: rarityColor(o.rarity), fontWeight: 700, fontSize: 13 }}>{o.name}</span>
   return (
@@ -19,7 +22,7 @@ export function SigTable({ ores, byOreColumns, counts = 10 }: { ores: Ore[]; byO
             {ns.map(n => (
               <tr class={n % 2 ? 'z' : ''}>
                 <td class="stick" style={{ color: '#5AB4F0', fontSize: 12 }}>{n}×</td>
-                {ores.map(o => <td style={{ fontSize: 15 }}>{o.signature! * n}</td>)}
+                {ores.map(o => <td style={{ fontSize: 15 }}>{cell(o, n)}</td>)}
               </tr>
             ))}
           </tbody>
@@ -31,7 +34,7 @@ export function SigTable({ ores, byOreColumns, counts = 10 }: { ores: Ore[]; byO
             {ores.map((o, i) => (
               <tr class={i % 2 ? '' : 'z'}>
                 <td class="stick" style={{ maxWidth: 130, overflow: 'hidden', textOverflow: 'ellipsis' }}>{name(o)}</td>
-                {ns.map(n => <td>{o.signature! * n}</td>)}
+                {ns.map(n => <td>{cell(o, n)}</td>)}
               </tr>
             ))}
           </tbody>

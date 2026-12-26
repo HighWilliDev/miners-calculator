@@ -44,7 +44,7 @@ export function SignatureScreen() {
         <SigTable ores={mine} byOreColumns={narrow} />
         <div style={{ height: 6 }} />
         {mine.filter(o => o.signatureNote).map(o => <Small color={C.muted}>{`${o.name}: ${o.signatureNote}`}</Small>)}
-        <Small color={C.muted}>Руды берутся из вкладки «Подбор». Сигнатура месторождения = сигнатура камня × число камней (scminer.rocks, патч 5.0).</Small>
+        <Small color={C.muted}>Руды берутся из вкладки «Подбор». Сигнатура месторождения = сигнатура камня × число камней (scminer.rocks, патч 5.0). Пусто — столько камней в скоплении этой руды не бывает (cryon.rocks).</Small>
         <OverlayCode ids={st.selectedOres} />
       </>}
     </div>
@@ -55,12 +55,12 @@ export function SignatureScreen() {
 function SigMatrix() {
   const by = new Map<number, Ore[]>()
   for (const o of Catalog.ores) if (o.signature != null) by.set(o.signature, [...(by.get(o.signature) ?? []), o])
-  const rows = [...by.entries()].sort((a, b) => a[0] - b[0]).map(([, os]) => (os.length === 1 ? os[0] : { ...os[0], name: os.map(o => o.name).join('/') }))
+  const rows = [...by.entries()].sort((a, b) => a[0] - b[0]).map(([, os]) => (os.length === 1 ? os[0] : { ...os[0], name: os.map(o => o.name).join('/'), maxRocks: Math.max(...os.map(o => o.maxRocks)) }))
   return <>
     <SigTable ores={rows} byOreColumns={false} />
     <div style={{ height: 4 }} />
     <Small color={C.muted}>{'Сальваж: ' + Catalog.otherSignatures.map(([n, b]) => `${n} ${b}`).join(' · ')}</Small>
-    <Small color={C.muted}>Сигнатуры — scminer.rocks (патч 5.0). Обломки — Star Citizen Wiki.</Small>
+    <Small color={C.muted}>Сигнатуры — scminer.rocks (патч 5.0), размер скоплений — cryon.rocks: пустая клетка — столько камней не бывает. Обломки — Star Citizen Wiki.</Small>
   </>
 }
 
