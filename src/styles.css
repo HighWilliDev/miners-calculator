@@ -1,0 +1,136 @@
+/* Палитра «Nyx» — по ключевому арту Alpha 5.0, как в Android-версии */
+:root {
+  --space: #060A12; --deep: #0A1D29; --panel: #0C1825; --panel2: #12233A; --line: #22374F;
+  --atmos: #5AB4F0; --glow: #9FD6FF; --lav: #AFA3D6; --peach: #F0A98C; --mint: #6FD6B5; --rose: #FF7A8A;
+  --text: #E7EEF7; --muted: #B9C8DC;
+  --safe-top: env(safe-area-inset-top); --safe-bottom: env(safe-area-inset-bottom);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* Без увеличения по двойному касанию (iOS): быстрые нажатия не масштабируют страницу */
+* { touch-action: manipulation; }
+html, body { margin: 0; height: 100%; color: var(--text); background: var(--space); }
+body {
+  font-family: 'Exo 2 Variable', -apple-system, sans-serif; font-size: 15px; line-height: 1.3;
+  -webkit-text-size-adjust: 100%; overscroll-behavior: none;
+  background: radial-gradient(circle at 100% 0, rgba(90,180,240,.14), transparent 70vw), linear-gradient(var(--space), #0A1424 50%, var(--deep));
+  background-attachment: fixed;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+/* 16px и больше: иначе iPhone увеличивает страницу при нажатии на поле ввода */
+input, select { font: inherit; font-size: 16px; color: var(--text); }
+#app { height: 100%; display: flex; flex-direction: column; padding-top: var(--safe-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+
+/* Вкладки */
+.tabs { display: flex; overflow-x: auto; background: var(--panel2); border-bottom: 1px solid rgba(90,180,240,.35); flex-shrink: 0; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { padding: 13px 13px 11px; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 600; color: var(--muted); white-space: nowrap; border-bottom: 3px solid transparent; }
+.tab.sel { color: #fff; font-weight: 700; background: rgba(90,180,240,.18); border-bottom-color: var(--glow); }
+.screen { flex: 1; overflow-y: auto; padding: 0 8px calc(24px + var(--safe-bottom)); -webkit-overflow-scrolling: touch; }
+
+/* Карточка с HUD-рамкой: тонкий контур и уголки */
+.hud {
+  --c: rgba(90,180,240,.9); --l: 14px;
+  border: 1px solid rgba(90,180,240,.22);
+  background:
+    linear-gradient(var(--c),var(--c)) top left / var(--l) 2px no-repeat border-box,
+    linear-gradient(var(--c),var(--c)) top left / 2px var(--l) no-repeat border-box,
+    linear-gradient(var(--c),var(--c)) top right / var(--l) 2px no-repeat border-box,
+    linear-gradient(var(--c),var(--c)) top right / 2px var(--l) no-repeat border-box,
+    linear-gradient(var(--c),var(--c)) bottom left / var(--l) 2px no-repeat border-box,
+    linear-gradient(var(--c),var(--c)) bottom left / 2px var(--l) no-repeat border-box,
+    linear-gradient(var(--c),var(--c)) bottom right / var(--l) 2px no-repeat border-box,
+    linear-gradient(var(--c),var(--c)) bottom right / 2px var(--l) no-repeat border-box,
+    rgba(12,24,37,.92);
+}
+.hud.lav { --c: rgba(175,163,214,.9); border-color: rgba(175,163,214,.22); }
+.card { margin: 5px 0; padding: 10px 12px; }
+.card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; min-height: 24px; }
+.card-head .bar { width: 3px; height: 14px; background: var(--atmos); flex-shrink: 0; }
+.card-title { flex: 1; font-size: 13px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--glow); }
+
+.small { font-size: 12px; line-height: 15px; color: var(--muted); margin: 1px 0; }
+.small a { text-decoration: underline; cursor: pointer; }
+.row { display: flex; align-items: center; gap: 6px; }
+.wrap { display: flex; flex-wrap: wrap; align-items: center; }
+.grow { flex: 1; min-width: 0; }
+.bold { font-weight: 700; }
+
+.tag { display: inline-block; padding: 2px 6px; margin: 0 4px 4px 0; border-radius: 3px; font-size: 12px; color: #fff; }
+.tbtn { color: var(--atmos); font-size: 13px; font-weight: 600; padding: 6px 8px; }
+.obtn { border: 1px solid var(--line); border-radius: 18px; padding: 5px 12px; font-size: 13px; color: var(--text); background: rgba(18,35,58,.6); white-space: nowrap; }
+
+/* Плашки-силуэты: камень, лазер, модуль, гаджет, ёмкость */
+.chip { position: relative; display: inline-flex; align-items: center; margin: 0 5px 5px 0; font-size: 12px; color: #fff; white-space: nowrap; }
+.chip > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.chip > span { position: relative; }
+.glyph { flex-shrink: 0; display: inline-block; vertical-align: middle; }
+
+/* Выпадающий список — нативный select (на iPhone — колесо выбора) */
+.picker { min-width: 0; position: relative; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 18px; padding: 5px 26px 5px 12px; background: rgba(18,35,58,.6); }
+.picker select { position: absolute; inset: 0; opacity: 0; width: 100%; }
+.picker::after { content: '▾'; position: absolute; right: 10px; color: var(--muted); }
+.picker span { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Сегменты экипажа */
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.seg button { width: 34px; height: 34px; font-size: 13px; background: var(--panel2); border-left: 1px solid var(--line); }
+.seg button:first-child { border-left: 0; }
+.seg button.on { background: rgba(90,180,240,.45); color: #fff; box-shadow: inset 0 0 0 1px var(--atmos); }
+
+/* Переключатель */
+.switch { width: 46px; height: 28px; border-radius: 14px; background: var(--panel2); border: 1px solid var(--line); position: relative; flex-shrink: 0; transition: background .15s; }
+.switch::after { content: ''; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--muted); transition: left .15s; }
+.switch.on { background: var(--atmos); border-color: var(--atmos); }
+.switch.on::after { left: 23px; background: #fff; }
+
+/* Радио и флажки */
+.radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--muted); flex-shrink: 0; margin: 10px; position: relative; }
+.radio.on { border-color: var(--atmos); }
+.radio.on::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--atmos); }
+.check { width: 20px; height: 20px; border-radius: 3px; border: 2px solid var(--muted); flex-shrink: 0; margin: 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #fff; }
+.check.on { background: var(--atmos); border-color: var(--atmos); }
+.pressable:active { background: rgba(90,180,240,.08); }
+
+/* Таблицы: первый столбец закреплён при прокрутке вбок */
+.tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.grid { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.grid th, table.grid td { padding: 0 6px; height: 26px; white-space: nowrap; text-align: center; }
+table.grid th { font-size: 12px; font-weight: 600; color: var(--atmos); }
+table.grid td { font-size: 14px; font-weight: 600; }
+table.grid .stick { position: sticky; left: 0; z-index: 1; text-align: left; background: #0D1A28; }
+table.grid tr.z td { background: rgba(18,35,58,.55); }
+table.grid tr.z td.stick { background: #12213A; }
+table.grid.full { width: 100%; }
+table.limits td { font-size: 12px; font-weight: 400; }
+table.limits th { color: var(--lav); }
+table.limits th.link { color: var(--mint); text-decoration: underline; cursor: pointer; }
+
+/* Поле ввода сигнатуры */
+.scan { display: flex; align-items: center; height: 42px; padding-left: 10px; --l: 8px; }
+.scan input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 17px; font-weight: 600; letter-spacing: 1px; }
+.scan input::placeholder { color: var(--muted); font-weight: 400; }
+.scan .x { padding: 8px 12px; color: var(--muted); }
+.toggle { padding: 6px 10px; border-radius: 14px; border: 1px solid rgba(90,180,240,.6); font-size: 12px; color: #fff; white-space: nowrap; }
+.toggle.on { background: rgba(90,180,240,.35); }
+
+/* Числовые поля «Камня» */
+.field { flex: 1; min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px 4px; background: rgba(12,24,37,.6); }
+.field:focus-within { border-color: var(--atmos); }
+.field label { font-size: 11px; color: var(--muted); }
+.field input { border: 0; outline: none; background: transparent; padding: 2px 0; width: 100%; }
+.textfield { width: 100%; border: 1px solid var(--line); border-radius: 4px; padding: 10px; background: rgba(12,24,37,.6); outline: none; }
+.textfield:focus { border-color: var(--atmos); }
+
+.chips-filter { display: inline-flex; padding: 5px 10px; margin: 0 4px 4px 0; border-radius: 8px; border: 1px solid var(--line); font-size: 12px; }
+.chips-filter.on { background: rgba(175,163,214,.3); border-color: var(--lav); }
+
+/* Диалоги */
+.overlay { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.dialog { width: 100%; max-width: 520px; max-height: 86vh; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 8px; }
+.dialog h2 { margin: 0 0 10px; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.dialog .body { overflow-y: auto; flex: 1; min-height: 0; }
+.dialog .actions { display: flex; justify-content: flex-end; gap: 4px; padding-top: 6px; }
+.menu { position: absolute; right: 0; top: 100%; z-index: 5; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; min-width: 260px; padding: 4px 0; }
+.menu button { display: block; width: 100%; text-align: left; padding: 10px 14px; font-size: 14px; }
+.slider { width: 100%; accent-color: var(--atmos); }
+.info-btn { width: 26px; height: 26px; margin-left: 6px; border-radius: 50%; border: 1.5px solid var(--atmos); color: var(--atmos); font-weight: 700; font-size: 14px; font-style: italic; flex-shrink: 0; }
