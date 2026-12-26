@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks'
 import { Catalog, METHOD, RARITY, type Ore } from '../logic/data'
 import { matchSignature } from '../logic/mining'
+import { encodeOres } from '../logic/oreCode'
 import { oresOf, plans as plansOf, shipOf } from '../logic/state'
 import { C, Small, Warn, hideKeyboard, rarityColor, useApp } from './components'
 import { OreVerdict, useNarrow } from './ConfigScreen'
@@ -44,6 +45,7 @@ export function SignatureScreen() {
         <div style={{ height: 6 }} />
         {mine.filter(o => o.signatureNote).map(o => <Small color={C.muted}>{`${o.name}: ${o.signatureNote}`}</Small>)}
         <Small color={C.muted}>Руды берутся из вкладки «Подбор». Сигнатура месторождения = сигнатура камня × число камней (scminer.rocks, патч 5.0).</Small>
+        <OverlayCode ids={st.selectedOres} />
       </>}
     </div>
   )
@@ -87,5 +89,21 @@ export function SignatureMatches({ v }: { v: number }) {
       </div>
     })}
     {matches.length > 1 && <Small color={Warn}>Несколько вариантов: число совпадает с разными рудами при разном числе камней.</Small>}
+  </>
+}
+
+/** Код набора руд для оверлея на ПК: набирается в настройках оверлея, сигнатуры этих руд появятся поверх игры. */
+function OverlayCode({ ids }: { ids: string[] }) {
+  const code = encodeOres(ids)
+  const [copied, setCopied] = useState('')
+  return <>
+    <div class="hud lav row" style={{ marginTop: 8, padding: '6px 10px', '--l': '8px' } as any}>
+      <div class="grow">
+        <div style={{ fontSize: 11, letterSpacing: 1.4, color: C.lav, fontWeight: 600 }}>КОД ДЛЯ ОВЕРЛЕЯ НА ПК</div>
+        <div style={{ fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>{code}</div>
+      </div>
+      <button class="tbtn" onClick={() => navigator.clipboard?.writeText(code).then(() => setCopied(code)).catch(() => {})}>{copied === code ? 'Скопировано' : 'Копировать'}</button>
+    </div>
+    <Small color={C.muted}>Введите код в настройках SC Miners Overlay на ПК — сигнатуры этих руд появятся поверх игры.</Small>
   </>
 }

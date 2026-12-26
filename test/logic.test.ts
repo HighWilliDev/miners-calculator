@@ -4,6 +4,7 @@ import vectors from '../src/data/vectors.json'
 import { Catalog } from '../src/logic/data'
 import { matchSignature, maxMassTons, optimize, reverse, setup, type Priority } from '../src/logic/mining'
 import { oreMatches, ruName } from '../src/logic/search'
+import { decodeOres, encodeOres } from '../src/logic/oreCode'
 
 type V = typeof vectors
 
@@ -54,5 +55,15 @@ describe('поиск руд', () => {
   })
   it('у каждой руды есть русское название', () => {
     for (const o of Catalog.ores) expect(ruName(o), o.id).not.toBeNull()
+  })
+})
+
+describe('код набора руд для оверлея', () => {
+  it('совпадает с Android-версией и читается обратно', () => {
+    for (const c of (vectors as any).codes) {
+      expect(encodeOres(c.ores)).toBe(c.code)
+      expect(decodeOres(c.code.toLowerCase().replace(/-/g, ' '))?.sort()).toEqual([...c.ores].sort())
+    }
+    expect(decodeOres('000-G00-21T')).toBeNull()
   })
 })
