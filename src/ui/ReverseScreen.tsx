@@ -58,7 +58,7 @@ export function ReverseScreen() {
           <Small>выбор руды подставит значения по умолчанию</Small>
         </div>
         <div style={{ marginTop: 6 }}><CrewSelector /></div>
-        <Small>{`Для MOLE по камню работают ${activeLasers(Catalog.ship('mole'), st.crew)} лазера; для Prospector и Golem при экипаже больше 1 считается группа кораблей.`}</Small>
+        <Small>{`Для MOLE по камню работают ${activeLasers(Catalog.ship('mole'), st.crew)} лазера; для Prospector, Golem и Hyūn при экипаже больше 1 считается группа кораблей.`}</Small>
       </Card>
       <CurrentConfigCheck mass={mass} resist={resist} instab={instab} />
       {results == null ? <div class="small" style={{ textAlign: 'center', padding: 16 }}>Считаю…</div> : results.map(r => <ReverseCard r={r} mass={mass ?? 0} />)}
